@@ -124,7 +124,7 @@ if compiler_id == "Clang":
     else:
         config.cxx_mode_flags = []
     if not target_is_windows and config.target_os != "Darwin":
-        config.cxx_mode_flags.append("-frtlib-add-rpath")
+        config.target_cflags += " -frtlib-add-rpath"
     # We assume that sanitizers should provide good enough error
     # reports and stack traces even with minimal debug info.
     config.debug_info_flags = ["-gline-tables-only"]
